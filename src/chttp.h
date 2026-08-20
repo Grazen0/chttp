@@ -1,21 +1,21 @@
 #pragma once
 #if defined _WIN32 || defined __CYGWIN__
-#ifdef BUILDING_HTTP
-#define HTTP_PUBLIC __declspec(dllexport)
+#ifdef BUILDING_CHTTP
+#define CHTTP_PUBLIC __declspec(dllexport)
 #else
-#define HTTP_PUBLIC __declspec(dllimport)
+#define CHTTP_PUBLIC __declspec(dllimport)
 #endif
 #elif defined __OS2__
-#ifdef BUILDING_HTTP
-#define HTTP_PUBLIC __declspec(dllexport)
+#ifdef BUILDING_CHTTP
+#define CHTTP_PUBLIC __declspec(dllexport)
 #else
-#define HTTP_PUBLIC
+#define CHTTP_PUBLIC
 #endif
 #else
-#ifdef BUILDING_HTTP
-#define HTTP_PUBLIC __attribute__((visibility("default")))
+#ifdef BUILDING_CHTTP
+#define CHTTP_PUBLIC __attribute__((visibility("default")))
 #else
-#define HTTP_PUBLIC
+#define CHTTP_PUBLIC
 #endif
 #endif
 
@@ -57,7 +57,7 @@ typedef enum : uint8_t {
     http_err_count,
 } http_err_t;
 
-HTTP_PUBLIC const char *http_strerror(http_err_t err);
+CHTTP_PUBLIC const char *http_strerror(http_err_t err);
 
 typedef struct path_t path_t;
 
@@ -73,7 +73,7 @@ typedef enum http_method_t : uint8_t {
     http_method_count,
 } http_method_t;
 
-HTTP_PUBLIC const char *http_method_str(http_method_t method);
+CHTTP_PUBLIC const char *http_method_str(http_method_t method);
 
 typedef enum http_status_code_t {
     http_ok = 200,
@@ -92,7 +92,7 @@ typedef enum http_status_code_t {
     http_internal_server_error = 500,
 } http_status_code_t;
 
-HTTP_PUBLIC const char *http_status_str(http_status_code_t status);
+CHTTP_PUBLIC const char *http_status_str(http_status_code_t status);
 
 typedef struct request_t {
     struct sockaddr_in addr;
@@ -104,17 +104,17 @@ typedef struct request_t {
 
 typedef struct http_res_t http_res_t;
 
-HTTP_PUBLIC http_err_t http_res_status(http_res_t *res, uint16_t status);
+CHTTP_PUBLIC http_err_t http_res_status(http_res_t *res, uint16_t status);
 
-HTTP_PUBLIC http_err_t http_res_header(http_res_t *res, const char *name,
-                                       const char *value);
+CHTTP_PUBLIC http_err_t http_res_header(http_res_t *res, const char *name,
+                                        const char *value);
 
-HTTP_PUBLIC http_err_t http_res_send(http_res_t *res, const void *data,
-                                     size_t n);
+CHTTP_PUBLIC http_err_t http_res_send(http_res_t *res, const void *data,
+                                      size_t n);
 
-HTTP_PUBLIC http_err_t http_res_text(http_res_t *res, const char *s);
+CHTTP_PUBLIC http_err_t http_res_text(http_res_t *res, const char *s);
 
-HTTP_PUBLIC http_err_t http_res_end(http_res_t *res);
+CHTTP_PUBLIC http_err_t http_res_end(http_res_t *res);
 
 typedef void handler_t(request_t req, http_res_t *res, void *state);
 
@@ -125,15 +125,16 @@ typedef struct {
     void *state;
 } http_server_t;
 
-[[nodiscard]] HTTP_PUBLIC http_server_t *
+[[nodiscard]] CHTTP_PUBLIC http_server_t *
 http_server_init(http_server_t *server, const void *state, size_t state_len);
 
-HTTP_PUBLIC void http_server_deinit(http_server_t *server);
+CHTTP_PUBLIC void http_server_deinit(http_server_t *server);
 
-HTTP_PUBLIC http_err_t http_server_route(http_server_t *server,
-                                         const char *path, http_method_t method,
-                                         handler_t *handler);
+CHTTP_PUBLIC http_err_t http_server_route(http_server_t *server,
+                                          const char *path,
+                                          http_method_t method,
+                                          handler_t *handler);
 
-[[nodiscard]] HTTP_PUBLIC http_err_t http_server_listen(http_server_t *server,
-                                                        const char *host,
-                                                        const char *port);
+[[nodiscard]] CHTTP_PUBLIC http_err_t http_server_listen(http_server_t *server,
+                                                         const char *host,
+                                                         const char *port);

@@ -1,5 +1,5 @@
 project(
-  'http-server',
+  'chttp',
   'c',
   meson_version : '>= 1.3.0',
   version : '0.1.0',

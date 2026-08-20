@@ -1,5 +1,5 @@
 example_dependencies = [
-  http_dep,
+  chttp_dep,
 ]
 
 exe = executable(
